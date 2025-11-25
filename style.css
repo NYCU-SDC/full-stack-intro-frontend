@@ -27,16 +27,42 @@ nav {
     gap: 50px;
 }
 
+.nav-item {
+    position: relative;
+}
+
 .nav-item a {
     text-decoration: none;
     color: black;
     font-size: 13px;
     font-weight: bold;
     transition: color 0.3s;
+    display: block;
+    padding-bottom: 5px;
 }
 
 .nav-item a:hover {
     color: gray;
+}
+
+.nav-item a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: black;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
 }
 
 /* Home */
@@ -254,4 +280,24 @@ nav {
 .contact-form button:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
+}
+
+/* Fade-in & out Animation */
+
+#home,
+#projects,
+#contact,
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#home.visible,
+#about.visible,
+#projects.visible,
+#contact.visible,
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
